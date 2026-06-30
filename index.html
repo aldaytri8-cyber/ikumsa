@@ -1,0 +1,63 @@
+﻿
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator ICUMSA</title>
+    <style>
+        @page { size: A4; margin: 20mm; background-color: #fdfdfd; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 20px; color: #333; }
+        .container { max-width: 600px; margin: auto; background: #fff; padding: 25px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h2 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { background-color: #3498db; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; width: 100%; font-size: 16px; }
+        button:hover { background-color: #2980b9; }
+        .result { margin-top: 20px; padding: 15px; background: #e8f6f3; border-left: 5px solid #27ae60; font-size: 18px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Kalkulator Nilai ICUMSA</h2>
+        <div class="form-group">
+            <label>Absorbansi (A) pada 420 nm:</label>
+            <input type="number" id="abs" step="0.0001" placeholder="Contoh: 0.0500">
+        </div>
+        <div class="form-group">
+            <label>Brix (%):</label>
+            <input type="number" id="brix" step="0.01" placeholder="Contoh: 50.0">
+        </div>
+        <div class="form-group">
+            <label>Berat Jenis (g/ml):</label>
+            <input type="number" id="bj" step="0.0001" placeholder="Contoh: 1.233">
+        </div>
+        <div class="form-group">
+            <label>Panjang Sel (cm):</label>
+            <input type="number" id="path" value="1" step="0.1">
+        </div>
+        <button onclick="hitungIcumsa()">Hitung ICUMSA</button>
+        <div id="hasil" class="result" style="display:none;"></div>
+    </div>
+
+    <script>
+        function hitungIcumsa() {
+            const A = parseFloat(document.getElementById('abs').value);
+            const Brix = parseFloat(document.getElementById('brix').value);
+            const BJ = parseFloat(document.getElementById('bj').value);
+            const b = parseFloat(document.getElementById('path').value);
+
+            // Konsentrasi (c) dalam g/ml = (Brix/100) * BJ
+            const c = (Brix / 100) * BJ;
+            
+            // Rumus: ICUMSA = (A * 1000) / (b * c)
+            const icumsa = (A * 1000) / (b * c);
+
+            const divHasil = document.getElementById('hasil');
+            divHasil.style.display = 'block';
+            divHasil.innerHTML = 'Nilai ICUMSA: ' + icumsa.toFixed(2);
+        }
+    </script>
+</body>
+</html>
